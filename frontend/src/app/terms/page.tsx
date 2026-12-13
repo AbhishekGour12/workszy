@@ -1,0 +1,42 @@
+import PolicyLayout from '@/components/PolicyLayout';
+
+export default function TermsPage() {
+  return (
+    <PolicyLayout badge="Legal Terms" title="Terms &" highlight="Conditions">
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">1. Acceptance of Terms</h2>
+        <p>
+          By accessing or using Workora (&quot;the Platform&quot;), operated in India, you agree to comply with and be bound by these Terms &amp; Conditions. If you do not agree, please discontinue use of the Platform.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">2. Platform Services</h2>
+        <p>
+          Workora provides a digital marketplace connecting professionals, freelancers, and students with job openings, internships, remote roles, and freelance projects. Job listings are free to apply via external company websites. Freelance project client contact details are unlocked using prepaid Workora Wallet Credits purchased in Indian Rupees (₹).
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">3. User Accounts &amp; Conduct</h2>
+        <p>
+          You are responsible for maintaining the confidentiality of your login credentials and all activity under your account. Misuse of unlocked client contact details, spamming, or automated scraping is strictly prohibited and may result in account suspension.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">4. Payments &amp; Credits</h2>
+        <p>
+          All credit package purchases are billed in INR (₹) via Razorpay. Credits are non-transferable and are valid exclusively for unlocking eligible freelance project details on Workora. Once a project is unlocked, its contact details remain accessible in your dashboard without duplicate charges.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">5. Governing Law &amp; Contact</h2>
+        <p>
+          These terms are governed by the laws of India, with jurisdiction in Indore, Madhya Pradesh. For questions, reach us at <strong>hello@workora.in</strong> or <strong>support@workora.com</strong>.
+        </p>
+      </section>
+    </PolicyLayout>
+  );
+}

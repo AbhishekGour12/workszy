@@ -1,0 +1,40 @@
+import PolicyLayout from '@/components/PolicyLayout';
+
+export default function RefundPolicyPage() {
+  return (
+    <PolicyLayout badge="Billing & Refunds" title="Cancellation &" highlight="Refund Policy">
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">1. Digital Credit Purchases</h2>
+        <p>
+          Workora sells prepaid digital credits (in INR ₹) that are credited instantly to your Workora Wallet upon successful payment verification via Razorpay.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">2. Cancellation Policy</h2>
+        <p>
+          Because wallet credits are digital goods delivered immediately upon payment confirmation, orders cannot be cancelled once credits have been added to your wallet.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">3. Eligible Refund Cases</h2>
+        <p>
+          You are eligible for a 100% refund in the following scenarios:
+        </p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Your bank/UPI account was debited, but credits were not added to your Workora Wallet due to a technical failure.</li>
+          <li>Duplicate payment was charged for the same order ID.</li>
+          <li>A freelance project unlocked by you contained demonstrably invalid/unreachable contact details verified by our support team within 48 hours.</li>
+        </ul>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-extrabold text-[#14132F]">4. Refund Processing Timeline</h2>
+        <p>
+          Approved refunds are initiated within <strong>3–5 business days</strong> back to the original payment method (UPI, Card, or Bank Account) via Razorpay. To request a refund, contact <strong>support@workora.com</strong> with your Razorpay Payment ID and registered email.
+        </p>
+      </section>
+    </PolicyLayout>
+  );
+}
