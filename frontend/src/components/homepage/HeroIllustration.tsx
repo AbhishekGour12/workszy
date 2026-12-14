@@ -170,7 +170,7 @@ export default function HeroIllustration() {
         <div className="relative w-full h-full">
           <Image
             src="/images/workora-hero-freelancer.png?v=4"
-            alt="Workora Freelancer on Laptop"
+            alt="Workszy Freelancer on Laptop"
             fill
             priority
             unoptimized

@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import PolicyLayout from '@/components/PolicyLayout';
+
+export const metadata: Metadata = {
+  title: 'Cancellation & Refund Policy',
+  description: 'Learn about Workszy digital credit purchases, duplicate payment refunds, and cancellation terms.',
+  alternates: { canonical: '/refund-policy' },
+};
 
 export default function RefundPolicyPage() {
   return (
@@ -6,7 +13,7 @@ export default function RefundPolicyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">1. Digital Credit Purchases</h2>
         <p>
-          Workora sells prepaid digital credits (in INR ₹) that are credited instantly to your Workora Wallet upon successful payment verification via Razorpay.
+          Workszy sells prepaid digital credits (in INR ₹) that are credited instantly to your Workszy Wallet upon successful payment verification via Razorpay.
         </p>
       </section>
 
@@ -23,7 +30,7 @@ export default function RefundPolicyPage() {
           You are eligible for a 100% refund in the following scenarios:
         </p>
         <ul className="list-disc pl-5 space-y-1">
-          <li>Your bank/UPI account was debited, but credits were not added to your Workora Wallet due to a technical failure.</li>
+          <li>Your bank/UPI account was debited, but credits were not added to your Workszy Wallet due to a technical failure.</li>
           <li>Duplicate payment was charged for the same order ID.</li>
           <li>A freelance project unlocked by you contained demonstrably invalid/unreachable contact details verified by our support team within 48 hours.</li>
         </ul>
@@ -32,7 +39,7 @@ export default function RefundPolicyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">4. Refund Processing Timeline</h2>
         <p>
-          Approved refunds are initiated within <strong>3–5 business days</strong> back to the original payment method (UPI, Card, or Bank Account) via Razorpay. To request a refund, contact <strong>support@workora.com</strong> with your Razorpay Payment ID and registered email.
+          Approved refunds are initiated within <strong>3–5 business days</strong> back to the original payment method (UPI, Card, or Bank Account) via Razorpay. To request a refund, contact <strong>workszy.official@gmail.com</strong> with your Razorpay Payment ID and registered email.
         </p>
       </section>
     </PolicyLayout>

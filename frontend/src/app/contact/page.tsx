@@ -26,9 +26,9 @@ const CONTACT_CARDS = [
   },
   {
     title: 'Email Us',
-    subtitle: 'support@workora.com',
+    subtitle: 'workszy.official@gmail.com',
     icon: Mail,
-    href: 'mailto:support@workora.com',
+    href: 'mailto:workszy.official@gmail.com',
   },
   {
     title: 'Call Us',
@@ -96,7 +96,7 @@ export default function ContactPage() {
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
                 Get in Touch with{' '}
                 <span className="bg-gradient-to-r from-[#A56AFF] via-[#8A45FF] to-[#73C7FF] bg-clip-text text-transparent">
-                  Workora
+                  Workszy
                 </span>
               </h1>
 
@@ -124,7 +124,7 @@ export default function ContactPage() {
               >
                 <Image
                   src="/images/workora-contact-3d.jpg"
-                  alt="Contact Workora 3D Support Illustration"
+                  alt="Contact Workszy 3D Support Illustration"
                   fill
                   unoptimized
                   priority

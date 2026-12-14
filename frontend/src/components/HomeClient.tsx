@@ -46,7 +46,7 @@ export default function HomeClient({
       {/* SECTION 2: Light Lavender-Blue Explore Opportunities Category Cards */}
       <ExploreOpportunities />
 
-      {/* SECTION 3: Latest Opportunities (58%) + Workora Credits Promotion (42%) */}
+      {/* SECTION 3: Latest Opportunities (58%) + Workszy Credits Promotion (42%) */}
       <section
         className="relative py-12 pb-16 overflow-hidden"
         style={{
@@ -69,10 +69,10 @@ export default function HomeClient({
         </div>
       </section>
 
-      {/* SECTION 4: Why Choose Workora (3x2 Frosted Glass Cards) */}
+      {/* SECTION 4: Why Choose Workszy (3x2 Frosted Glass Cards) */}
       <WhyChooseWorkora />
 
-      {/* SECTION 5: How Workora Works (3 Numbered Steps) */}
+      {/* SECTION 5: How Workszy Works (3 Numbered Steps) */}
       <HowItWorks />
 
       {/* SECTION 6: Dark Cosmic Credit Packages */}

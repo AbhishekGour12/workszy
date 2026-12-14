@@ -466,9 +466,9 @@ module.exports = {
         id: uuidv4(),
         key: 'site_general',
         value: JSON.stringify({
-          brandName: 'Workora',
+          brandName: 'Workszy',
           tagline: 'Opportunities Within Reach.',
-          contactEmail: 'hello@workora.in',
+          contactEmail: 'workszy.official@gmail.com',
           location: 'Indore, MP, India',
           heroStats: [
             { label: 'Active Users', value: '10K+' },
@@ -490,7 +490,7 @@ module.exports = {
             name: 'Rohit Sharma',
             role: 'Freelancer',
             rating: 5,
-            quote: 'Workora helped me find amazing projects and grow my freelance career. The platform is super easy to use!',
+            quote: 'Workszy helped me find amazing projects and grow my freelance career. The platform is super easy to use!',
           },
           {
             id: '2',
@@ -516,7 +516,7 @@ module.exports = {
         key: 'faqs',
         value: JSON.stringify([
           {
-            question: 'How does the credit system work on Workora?',
+            question: 'How does the credit system work on Workszy?',
             answer: 'Browsing all jobs, freelance projects, and internships is 100% free. When you find an opportunity you want to apply to directly, you spend a small number of wallet credits to unlock the verified client email, phone/WhatsApp, and direct application link.',
           },
           {
@@ -540,7 +540,7 @@ module.exports = {
         id: uuidv4(),
         key: 'seo_settings',
         value: JSON.stringify({
-          metaTitle: 'Workora — Find Jobs, Freelance Projects & Grow Your Career',
+          metaTitle: 'Workszy — Find Jobs, Freelance Projects & Grow Your Career',
           metaDescription: 'Discover verified job openings, freelance projects, internships, and remote opportunities all in one place.',
           keywords: 'jobs, freelancing, internships, remote work, projects, india',
         }),

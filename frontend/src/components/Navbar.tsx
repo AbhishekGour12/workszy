@@ -10,14 +10,31 @@ import { usePwaInstall } from '@/components/PwaInstallProvider';
 
 export function WorkoraLogo({ darkText = true }: { darkText?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-      <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#6338F5] via-[#8B5CF6] to-[#60A5FA] flex items-center justify-center shadow-lg shadow-[#6338F5]/35 group-hover:scale-105 transition-transform">
-        <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 7l4 10 4-7 4 7 4-10" />
+    <Link href="/" aria-label="Workszy Home" className="inline-flex items-center group shrink-0">
+      <span className="relative inline-flex items-baseline text-[24px] sm:text-[26px] font-black tracking-[-0.045em] leading-none select-none">
+        <span className={darkText ? 'text-[#11152F]' : 'text-white'}>Work</span>
+        <span className="bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#38BDF8] bg-clip-text text-transparent">
+          szy
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 64 8"
+          fill="none"
+          className="absolute -bottom-1.5 right-0 w-[44px] h-[6px] opacity-90 group-hover:scale-x-105 origin-left transition-transform"
+        >
+          <path
+            d="M2 5.5C18 1.5 42 1.5 62 4.5"
+            stroke="url(#workszyUnderline)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <defs>
+            <linearGradient id="workszyUnderline" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#7C3AED" />
+              <stop offset="1" stopColor="#38BDF8" />
+            </linearGradient>
+          </defs>
         </svg>
-      </div>
-      <span className={`text-xl font-extrabold tracking-tight ${darkText ? 'text-[#11152F]' : 'text-white'}`}>
-        Workora
       </span>
     </Link>
   );
@@ -243,7 +260,7 @@ export default function Navbar({ variant = 'light' }: { variant?: 'light' | 'dar
                       className="w-full py-2.5 px-4 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold flex items-center justify-center gap-2"
                     >
                       <Download className="w-4 h-4 text-[#A56AFF]" />
-                      <span>Install Workora App</span>
+                      <span>Install Workszy App</span>
                     </button>
                   )}
 

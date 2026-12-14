@@ -110,12 +110,12 @@ function WalletContent() {
         <div className="text-center max-w-2xl mx-auto relative z-10 mb-7">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-[#FFE18D] mb-3">
             <Crown className="w-3.5 h-3.5" />
-            <span>Workora Credits</span>
+            <span>Workszy Credits</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Unlock More Opportunities with{' '}
             <span className="bg-gradient-to-r from-[#B49AFF] to-[#73C7FF] bg-clip-text text-transparent">
-              Workora Credits
+              Workszy Credits
             </span>
           </h1>
           <p className="text-xs sm:text-sm text-[#C6C4DF] mt-2">

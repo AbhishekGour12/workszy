@@ -125,7 +125,7 @@ export default function WhyChooseWorkora() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-2xl sm:text-[34px] font-extrabold text-[#14132F]">
-            Why Choose Workora?
+            Why Choose Workszy?
           </h2>
           <p className="text-[13px] sm:text-[14px] text-[#656783] mt-1.5">
             Everything you need to grow your career and freelance business.

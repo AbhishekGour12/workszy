@@ -18,19 +18,81 @@ const inter = Inter({
   weight: ['400', '500', '600', '700'],
 });
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://workszy.in').replace(/\/+$/, '');
+
 export const metadata: Metadata = {
-  title: 'Workora — Opportunities Within Reach | Jobs, Freelance & Internships',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Workszy — Opportunities Within Reach | Jobs, Freelance & Internships',
+    template: '%s | Workszy',
+  },
   description:
-    'Discover exciting job openings, freelance projects, internships, and remote opportunities. Unlock verified client contacts with Workora credits.',
-  keywords: ['jobs', 'freelance projects', 'internships', 'remote work', 'workora'],
+    'Discover verified job openings, freelance projects, internships, and remote opportunities across India and globally. Unlock direct client contacts with Workszy credits.',
+  applicationName: 'Workszy',
+  authors: [{ name: 'Workszy', url: siteUrl }],
+  creator: 'Workszy',
+  publisher: 'Workszy',
+  keywords: [
+    'Workszy',
+    'workszy.in',
+    'jobs in India',
+    'freelance projects',
+    'remote jobs',
+    'internships',
+    'verified client contacts',
+    'hiring marketplace',
+    'developer jobs',
+    'design freelance',
+  ],
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: siteUrl,
+    siteName: 'Workszy',
+    title: 'Workszy — Opportunities Within Reach | Jobs, Freelance & Internships',
+    description:
+      'Discover verified job openings, freelance projects, internships, and remote opportunities. Unlock direct client contacts with Workszy credits.',
+    images: [
+      {
+        url: '/images/workora-hero-freelancer.png',
+        width: 1200,
+        height: 630,
+        alt: 'Workszy — Jobs, Freelance Projects & Internships',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Workszy — Opportunities Within Reach | Jobs, Freelance & Internships',
+    description:
+      'Discover verified job openings, freelance projects, internships, and remote opportunities on Workszy.',
+    images: ['/images/workora-hero-freelancer.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Workora',
+    title: 'Workszy',
   },
   icons: {
-    icon: '/icons/icon-192.png',
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/logo.svg', type: 'image/svg+xml' },
+    ],
     apple: '/icons/icon-192.png',
   },
 };
@@ -42,9 +104,36 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'Workszy',
+        url: siteUrl,
+        logo: `${siteUrl}/logo.svg`,
+        email: 'workszy.official@gmail.com',
+      },
+      {
+        '@type': 'WebSite',
+        name: 'Workszy',
+        url: siteUrl,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${siteUrl}/opportunities?search={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en" className={`${jakarta.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-[#F7F8FF] text-[#11152F] pb-[68px] md:pb-0">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <AuthProvider>
           <PwaInstallProvider>
             {children}

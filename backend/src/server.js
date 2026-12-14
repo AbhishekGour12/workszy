@@ -9,7 +9,7 @@ const startServer = async () => {
     console.log('Connected to PostgreSQL via Sequelize.');
     await ensureDatabaseReady(sequelize, Sequelize);
     app.listen(env.port, () => {
-      console.log(`Workora Backend API running on http://localhost:${env.port}`);
+      console.log(`Workszy Backend API running on http://localhost:${env.port}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);

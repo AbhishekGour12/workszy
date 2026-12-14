@@ -51,7 +51,7 @@ export default function ListingHeroIllustration({ isProjects }: { isProjects: bo
         {isProjects ? <Code2 className="w-6 h-6" /> : <Briefcase className="w-6 h-6" />}
       </motion.div>
 
-      {/* Central Pedestal + Laptop / Briefcase + Plant + Workora Mug */}
+      {/* Central Pedestal + Laptop / Briefcase + Plant + Workszy Mug */}
       <motion.div
         animate={{ y: [0, -5, 0] }}
         transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -98,7 +98,7 @@ export default function ListingHeroIllustration({ isProjects }: { isProjects: bo
             </>
           )}
 
-          {/* Purple Workora Mug on Book (Right) */}
+          {/* Purple Workszy Mug on Book (Right) */}
           <rect x="272" y="166" width="44" height="10" rx="3" fill="#4338CA" />
           <rect x="278" y="138" width="28" height="28" rx="6" fill="#8A45FF" stroke="#E6DCFF" strokeWidth="1.5" />
           <path d="M306 144 C314 144 314 158 306 158" stroke="#E6DCFF" strokeWidth="2.5" fill="none" />

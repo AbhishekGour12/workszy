@@ -130,7 +130,7 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
         key: keyId,
         amount,
         currency,
-        name: 'Workora',
+        name: 'Workszy',
         description: `${pkg.name} — ${pkg.credits} Credits`,
         order_id: orderId,
         prefill: {
@@ -245,7 +245,7 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
 
 export function downloadOrderReceipt(order: PaymentOrderSummary) {
   const content = [
-    'WORKORA PAYMENT RECEIPT',
+    'WORKSZY PAYMENT RECEIPT',
     '=======================',
     `Receipt No: ${order.receiptNumber || order.id}`,
     `Date: ${new Date(order.createdAt).toLocaleString()}`,
@@ -317,7 +317,7 @@ export function RazorpayGatewayModals({
                     W
                   </div>
                   <div>
-                    <div className="text-sm font-extrabold">Workora Credits</div>
+                    <div className="text-sm font-extrabold">Workszy Credits</div>
                     <div className="text-[11px] text-[#E6DCFF]">
                       {sandboxSession.pkg.name} • {sandboxSession.pkg.credits} Credits
                     </div>

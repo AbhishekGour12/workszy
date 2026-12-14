@@ -17,7 +17,7 @@ module.exports = (sequelize) => {
       fullName: {
         type: DataTypes.STRING,
         allowNull: false,
-        defaultValue: 'Workora Admin',
+        defaultValue: 'Workszy Admin',
       },
       email: {
         type: DataTypes.STRING,

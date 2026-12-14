@@ -253,7 +253,7 @@ export default function OpportunityDetailPage() {
                     </div>
 
                     <p className="text-xs text-[#475569] mt-4 leading-relaxed">
-                      Job listings on Workora are completely free. Apply directly through the company&apos;s official website link below.
+                      Job listings on Workszy are completely free. Apply directly through the company&apos;s official website link below.
                     </p>
 
                     {opp.publicApplicationUrl ? (

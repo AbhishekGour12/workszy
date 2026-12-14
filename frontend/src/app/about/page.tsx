@@ -90,7 +90,7 @@ export default function AboutPage() {
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7135F5]/25 border border-[#8A45FF]/40 text-xs font-semibold text-[#C6C4DF]">
                 <Sparkles className="w-3.5 h-3.5 text-[#FFC95C]" />
-                <span>About Workora</span>
+                <span>About Workszy</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-tight">
@@ -108,7 +108,7 @@ export default function AboutPage() {
               </p>
 
               <p className="text-sm text-[#C6C4DF] max-w-xl leading-relaxed">
-                Workora is a modern job and freelance marketplace that helps skilled professionals, students and job seekers discover the right opportunities and grow their careers.
+                Workszy is a modern job and freelance marketplace that helps skilled professionals, students and job seekers discover the right opportunities and grow their careers.
               </p>
 
               <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold text-[#E6DCFF]">
@@ -200,7 +200,7 @@ export default function AboutPage() {
               >
                 <Image
                   src="/images/workora-about-boy.png"
-                  alt="Workora Founder with Laptop"
+                  alt="Workszy Founder with Laptop"
                   fill
                   unoptimized
                   className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(113,53,245,0.55)]"
@@ -258,7 +258,7 @@ export default function AboutPage() {
                 <div className="relative h-[240px] sm:h-[285px] rounded-[26px] overflow-hidden border-2 border-white shadow-[0_22px_50px_-12px_rgba(113,53,245,0.28)]">
                   <Image
                     src="/images/workora-office.jpg"
-                    alt="Workora Modern Office"
+                    alt="Workszy Modern Office"
                     fill
                     className="object-cover"
                   />
@@ -326,7 +326,7 @@ export default function AboutPage() {
                 A Complete <span className="text-[#7135F5]">Opportunity Platform</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#656783] mt-1.5">
-                Workora brings jobs, freelance projects, internships and remote work together in one place.
+                Workszy brings jobs, freelance projects, internships and remote work together in one place.
               </p>
             </div>
 
@@ -437,14 +437,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 5. WHY TRUST WORKORA? */}
+        {/* 5. WHY TRUST WORKSZY? */}
         <section className="py-12 sm:py-14 relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
               <div className="lg:col-span-3 space-y-2">
                 <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#14132F] leading-tight">
                   Why Trust <br />
-                  <span className="text-[#7135F5]">Workora?</span>
+                  <span className="text-[#7135F5]">Workszy?</span>
                 </h2>
                 <p className="text-xs text-[#656783] leading-relaxed">
                   We&apos;re committed to providing a safe, reliable and transparent experience for every user.
@@ -483,7 +483,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 6. BE A PART OF THE WORKORA COMMUNITY CTA BANNER */}
+        {/* 6. BE A PART OF THE WORKSZY COMMUNITY CTA BANNER */}
         <section className="pb-14 pt-2 relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -504,7 +504,7 @@ export default function AboutPage() {
 
               <div className="md:col-span-8 relative z-10 space-y-3 text-center md:text-left">
                 <h2 className="text-2xl sm:text-3xl font-extrabold">
-                  Be a Part of the Workora Community
+                  Be a Part of the Workszy Community
                 </h2>
                 <p className="text-xs sm:text-sm text-[#E6DCFF] max-w-xl">
                   Join thousands of talented professionals and discover opportunities that match your skills.

@@ -24,35 +24,32 @@ import { usePwaInstall } from '@/components/PwaInstallProvider';
 
 export function WorkoraMark() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-      <svg
-        width="36"
-        height="28"
-        viewBox="0 0 36 28"
-        fill="none"
-        className="group-hover:scale-105 transition-transform drop-shadow-[0_0_12px_rgba(112,43,255,0.65)]"
-      >
-        <defs>
-          <linearGradient id="wShape1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#A56AFF" />
-            <stop offset="100%" stopColor="#702BFF" />
-          </linearGradient>
-          <linearGradient id="wShape2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#75C7FF" />
-            <stop offset="100%" stopColor="#5419E8" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M2.5 5.5C1.7 3.7 3 1.7 5 1.7C6.2 1.7 7.3 2.4 7.8 3.5L14.2 18.2L19.6 6.2C20.4 4.4 22.9 4.4 23.7 6.2L29.1 18.2L31.4 13C32.1 11.4 34.4 11.4 35.1 13L31.8 23.6C31 25.7 28.1 25.8 27.1 23.7L21.6 11.6L16.2 23.7C15.2 25.8 12.3 25.7 11.5 23.6L2.5 5.5Z"
-          fill="url(#wShape1)"
-        />
-        <path
-          d="M22.5 4.2C23.3 2.5 25.7 2.5 26.5 4.2L33.5 19.8C34.3 21.6 33 23.6 31 23.6C29.8 23.6 28.7 22.9 28.2 21.8L21.8 7.5C21.4 6.4 21.7 5.1 22.5 4.2Z"
-          fill="url(#wShape2)"
-          opacity="0.92"
-        />
-      </svg>
-      <span className="text-xl font-extrabold tracking-tight text-white">Workora</span>
+    <Link href="/" aria-label="Workszy Home" className="inline-flex items-center group shrink-0">
+      <span className="relative inline-flex items-baseline text-[25px] sm:text-[27px] font-black tracking-[-0.045em] leading-none select-none drop-shadow-[0_2px_14px_rgba(112,43,255,0.45)]">
+        <span className="text-white">Work</span>
+        <span className="bg-gradient-to-r from-[#A56AFF] via-[#C084FC] to-[#75C7FF] bg-clip-text text-transparent">
+          szy
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 64 8"
+          fill="none"
+          className="absolute -bottom-1.5 right-0 w-[46px] h-[6px] opacity-95 group-hover:scale-x-105 origin-left transition-transform"
+        >
+          <path
+            d="M2 5.5C18 1.5 42 1.5 62 4.5"
+            stroke="url(#workszyNavUnderline)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <defs>
+            <linearGradient id="workszyNavUnderline" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#A56AFF" />
+              <stop offset="1" stopColor="#75C7FF" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
     </Link>
   );
 }
@@ -355,7 +352,7 @@ export default function Navbar({
                         className="w-full py-2.5 px-4 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold flex items-center justify-center gap-2"
                       >
                         <Download className="w-4 h-4 text-[#A56AFF]" />
-                        <span>Install Workora App</span>
+                        <span>Install Workszy App</span>
                       </button>
                     )}
 

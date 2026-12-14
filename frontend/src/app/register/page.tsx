@@ -57,7 +57,7 @@ export default function RegisterPage() {
         <div className="w-full max-w-md bg-white rounded-3xl border border-[#EAE8F4] p-8 workora-card-shadow">
           <div className="text-center mb-6">
             <h1 className="text-2xl font-extrabold text-[#111029]">Create Your Account</h1>
-            <p className="text-sm text-[#64748B] mt-1">Join thousands of professionals on Workora</p>
+            <p className="text-sm text-[#64748B] mt-1">Join thousands of professionals on Workszy</p>
           </div>
 
           {error && (

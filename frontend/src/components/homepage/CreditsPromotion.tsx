@@ -25,7 +25,7 @@ export default function CreditsPromotion() {
 
         <h3 className="text-2xl font-extrabold leading-snug text-white">
           Get Started with <br />
-          Workora Credits
+          Workszy Credits
         </h3>
 
         <p className="text-xs text-[#C6C4DF] leading-relaxed">
@@ -75,7 +75,7 @@ export default function CreditsPromotion() {
           <rect x="96" y="92" width="44" height="28" rx="9" fill="#5720DC" stroke="#F0ECFF" strokeWidth="1.4" />
           <circle cx="112" cy="106" r="4.5" fill="#FFC95C" />
 
-          {/* Workora W Branding on Wallet */}
+          {/* Workszy W Branding on Wallet */}
           <path
             d="M44 98l7 16 7-11 7 11 7-16"
             stroke="#FFFFFF"

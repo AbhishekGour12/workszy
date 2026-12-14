@@ -32,7 +32,7 @@ export default function CTASection() {
                 Your Next Big Opportunity Starts Here.
               </h2>
               <p className="text-xs sm:text-sm text-[#E6DCFF] mt-1">
-                Join Workora and discover jobs, projects and opportunities that help you move forward.
+                Join Workszy and discover jobs, projects and opportunities that help you move forward.
               </p>
             </div>
           </div>

@@ -44,7 +44,7 @@ export const DEFAULT_TESTIMONIALS = [
     name: 'Rohit Sharma',
     role: 'Freelancer',
     rating: 5,
-    quote: 'Workora helped me find amazing projects and grow my freelance career. The platform is super easy to use!',
+    quote: 'Workszy helped me find amazing projects and grow my freelance career. The platform is super easy to use!',
   },
   {
     id: '2',
@@ -64,7 +64,7 @@ export const DEFAULT_TESTIMONIALS = [
 
 export const DEFAULT_FAQS = [
   {
-    question: 'How does the credit system work on Workora?',
+    question: 'How does the credit system work on Workszy?',
     answer: 'Browsing all jobs, freelance projects, and internships is 100% free. When you find an opportunity you want to apply to directly, you spend a small number of wallet credits to unlock verified client email, phone/WhatsApp, and direct application links.',
   },
   {

@@ -28,36 +28,31 @@ import type { AuthUser } from '@/types';
 
 function WorkoraWordmark({ darkText = false }: { darkText?: boolean }) {
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5 group">
-      <svg
-        width="34"
-        height="26"
-        viewBox="0 0 36 28"
-        fill="none"
-        className="group-hover:scale-105 transition-transform drop-shadow-[0_4px_12px_rgba(113,53,245,0.5)]"
-      >
-        <defs>
-          <linearGradient id="lw1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#A56AFF" />
-            <stop offset="100%" stopColor="#7135F5" />
-          </linearGradient>
-          <linearGradient id="lw2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#73C7FF" />
-            <stop offset="100%" stopColor="#5720DC" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M2.5 5.5C1.7 3.7 3 1.7 5 1.7C6.2 1.7 7.3 2.4 7.8 3.5L14.2 18.2L19.6 6.2C20.4 4.4 22.9 4.4 23.7 6.2L29.1 18.2L31.4 13C32.1 11.4 34.4 11.4 35.1 13L31.8 23.6C31 25.7 28.1 25.8 27.1 23.7L21.6 11.6L16.2 23.7C15.2 25.8 12.3 25.7 11.5 23.6L2.5 5.5Z"
-          fill="url(#lw1)"
-        />
-        <path
-          d="M22.5 4.2C23.3 2.5 25.7 2.5 26.5 4.2L33.5 19.8C34.3 21.6 33 23.6 31 23.6C29.8 23.6 28.7 22.9 28.2 21.8L21.8 7.5C21.4 6.4 21.7 5.1 22.5 4.2Z"
-          fill="url(#lw2)"
-          opacity="0.92"
-        />
-      </svg>
-      <span className={`text-xl font-extrabold tracking-tight ${darkText ? 'text-[#14132F]' : 'text-white'}`}>
-        Workora
+    <Link href="/" aria-label="Workszy Home" className="inline-flex items-center group">
+      <span className="relative inline-flex items-baseline text-[25px] font-black tracking-[-0.045em] leading-none select-none">
+        <span className={darkText ? 'text-[#14132F]' : 'text-white'}>Work</span>
+        <span className="bg-gradient-to-r from-[#A56AFF] via-[#C084FC] to-[#73C7FF] bg-clip-text text-transparent">
+          szy
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 64 8"
+          fill="none"
+          className="absolute -bottom-1.5 right-0 w-[45px] h-[6px] opacity-90 group-hover:scale-x-105 origin-left transition-transform"
+        >
+          <path
+            d="M2 5.5C18 1.5 42 1.5 62 4.5"
+            stroke="url(#lwUnderline)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <defs>
+            <linearGradient id="lwUnderline" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#A56AFF" />
+              <stop offset="1" stopColor="#73C7FF" />
+            </linearGradient>
+          </defs>
+        </svg>
       </span>
     </Link>
   );
@@ -237,7 +232,7 @@ function LoginContent() {
             </span>
           </motion.div>
 
-          {/* Extracted Exact Boy + Desk + Plant + Books + Workora Mug */}
+          {/* Extracted Exact Boy + Desk + Plant + Books + Workszy Mug */}
           <motion.div
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
@@ -245,7 +240,7 @@ function LoginContent() {
           >
             <Image
               src="/images/workora-login-boy.png"
-              alt="Workora Freelancer at Desk"
+              alt="Workszy Freelancer at Desk"
               fill
               unoptimized
               priority
@@ -328,7 +323,7 @@ function LoginContent() {
             </div>
 
             <h2 className="text-2xl sm:text-[28px] font-extrabold text-[#14132F]">
-              Login to <span className="text-[#7135F5]">Workora</span>
+              Login to <span className="text-[#7135F5]">Workszy</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#656783] mt-2 leading-relaxed max-w-xs mx-auto">
               Access your dashboard, saved projects and new opportunities.

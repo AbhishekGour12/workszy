@@ -84,7 +84,7 @@ export default function Footer() {
               <li><Link href="/opportunities?type=FREELANCE" className="hover:text-white transition-colors">Freelance Projects</Link></li>
               <li><Link href="/opportunities?type=INTERNSHIP" className="hover:text-white transition-colors">Internships</Link></li>
               <li><Link href="/opportunities?type=REMOTE" className="hover:text-white transition-colors">Remote Jobs</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">About Workora</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About Workszy</Link></li>
             </ul>
           </div>
 
@@ -107,7 +107,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#A78BFA]" />
-                <span>hello@workora.in</span>
+                <span>workszy.official@gmail.com</span>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#A78BFA]" />
@@ -153,7 +153,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 Workora. All rights reserved.</p>
+          <p>© 2026 Workszy. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link href="/terms" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
             <span>•</span>

@@ -16,15 +16,36 @@ const publicRoutes = require('./routes/publicRoutes');
 
 const app = express();
 
-app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(
-  cors({
-    origin: env.frontendUrl
-      ? [env.frontendUrl, 'http://localhost:3000', 'http://localhost:3005', 'https://workszy.in']
-      : '*',
-    credentials: true,
-  })
+const allowedOrigins = new Set(
+  [
+    ...(env.frontendUrl ? env.frontendUrl.split(',').map((s) => s.trim()) : []),
+    'https://workszy.in',
+    'https://www.workszy.in',
+    'http://localhost:3000',
+    'http://localhost:3005',
+  ]
+    .filter(Boolean)
+    .map((origin) => origin.replace(/\/+$/, ''))
 );
+
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow requests with no origin (curl, Postman, server-to-server)
+    if (!origin) return callback(null, true);
+    const normalized = origin.replace(/\/+$/, '');
+    if (allowedOrigins.has(normalized)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 app.use(morgan('dev'));
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));

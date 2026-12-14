@@ -41,7 +41,7 @@ module.exports = {
         {
           id: uuidv4(),
           user_id: userId,
-          full_name: 'Workora Admin',
+          full_name: 'Workszy Admin',
           skills: Sequelize.literal('ARRAY[]::VARCHAR[]'),
           created_at: new Date(),
           updated_at: new Date(),
@@ -72,7 +72,7 @@ module.exports = {
         {
           id: uuidv4(),
           user_id: userId,
-          full_name: 'Workora Admin',
+          full_name: 'Workszy Admin',
           email,
           password_hash: passwordHash,
           role: 'SUPER_ADMIN',

@@ -41,7 +41,7 @@ export default function PolicyLayout({
             </span>
           </h1>
           <p className="text-xs sm:text-sm text-[#C6C4DF] mt-2">
-            Last Updated: {updatedAt} • Workora Marketplace (India)
+            Last Updated: {updatedAt} • Workszy Marketplace (India)
           </p>
         </div>
       </section>

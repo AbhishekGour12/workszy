@@ -94,7 +94,7 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
             W
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-extrabold leading-tight">Install Workora App</div>
+            <div className="text-[11px] font-extrabold leading-tight">Install Workszy App</div>
             <div className="text-[9px] text-[#C6C4DF] truncate">Fast mobile app experience</div>
           </div>
           <button
@@ -121,7 +121,7 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
         <div className="fixed inset-0 z-[110] bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
           <div className="bg-white rounded-[28px] max-w-sm w-full p-6 shadow-2xl border border-[#E6DCFF] space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#14132F]">Install Workora App</h3>
+              <h3 className="text-base font-extrabold text-[#14132F]">Install Workszy App</h3>
               <button onClick={() => setShowIosGuide(false)} className="p-1.5 rounded-full hover:bg-slate-100">
                 <X className="w-4 h-4" />
               </button>
@@ -129,7 +129,7 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
             <p className="text-xs text-[#656783] leading-relaxed">
               {isIos
                 ? 'On iPhone/iPad Safari, tap the Share icon at the bottom of your screen, then choose "Add to Home Screen".'
-                : 'Open your browser menu (⋮) and select "Install app" or "Add to Home screen" to use Workora like a native app.'}
+                : 'Open your browser menu (⋮) and select "Install app" or "Add to Home screen" to use Workszy like a native app.'}
             </p>
             <div className="p-3 rounded-2xl bg-[#F8F7FF] border border-[#EDE7FF] flex items-center gap-3 text-xs font-semibold text-[#5419E8]">
               <Share className="w-4 h-4 shrink-0" />

@@ -67,7 +67,7 @@ const register = async (req, res, next) => {
     await Notification.create(
       {
         userId: user.id,
-        title: 'Welcome to Workora!',
+        title: 'Welcome to Workszy!',
         message: 'Your account is ready. Browse jobs & freelance projects for free, and top up credits anytime to unlock direct contacts.',
         type: 'SUCCESS',
         linkUrl: '/opportunities',
@@ -80,7 +80,7 @@ const register = async (req, res, next) => {
     // Send verification email asynchronously (non-blocking)
     sendEmail({
       to: normalizedEmail,
-      subject: 'Verify your Workora account',
+      subject: 'Verify your Workszy account',
       html: `<p>Hi ${fullName},</p><p>Verify your email by clicking: <a href="${env.frontendUrl}/verify-email?token=${verificationToken}">Verify Email</a></p>`,
     }).catch(() => {});
 
@@ -211,7 +211,7 @@ const forgotPassword = async (req, res, next) => {
       await user.update({ resetPasswordToken: resetToken, resetPasswordExpires: expires });
       sendEmail({
         to: normalizedEmail,
-        subject: 'Reset your Workora password',
+        subject: 'Reset your Workszy password',
         html: `<p>Reset your password: <a href="${env.frontendUrl}/reset-password?token=${resetToken}">Reset Password</a></p>`,
       }).catch(() => {});
     }
@@ -356,7 +356,7 @@ const googleLogin = async (req, res, next) => {
       await Notification.create(
         {
           userId: user.id,
-          title: 'Welcome to Workora!',
+          title: 'Welcome to Workszy!',
           message: 'Signed in with Google. Browse opportunities for free and unlock direct client contacts anytime.',
           type: 'SUCCESS',
           linkUrl: '/opportunities',

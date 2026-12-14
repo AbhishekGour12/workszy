@@ -83,7 +83,7 @@ export default function CreditPackagesSection({ packages }: { packages: CreditPa
           </span>
           <h2 className="text-2xl sm:text-[36px] font-extrabold mt-3 leading-tight">
             Unlock More Opportunities <br className="hidden sm:block" />
-            with Workora Credits
+            with Workszy Credits
           </h2>
           <p className="text-xs sm:text-sm text-[#C6C4DF] mt-2">
             Choose a credit package and get access to exclusive client contacts.

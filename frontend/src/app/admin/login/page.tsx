@@ -63,7 +63,7 @@ export default function AdminLoginPage() {
             <ShieldCheck className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight">Workora Admin Portal</h1>
+            <h1 className="text-xl font-extrabold tracking-tight">Workszy Admin Portal</h1>
             <p className="text-xs text-[#C6C4DF]">Authorized administrators only</p>
           </div>
         </div>

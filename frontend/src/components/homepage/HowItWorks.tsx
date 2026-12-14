@@ -77,7 +77,7 @@ export default function HowItWorks() {
         <div className="text-center max-w-xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 text-[#14132F] font-extrabold text-2xl sm:text-[28px]">
             <span className="w-1 h-6 rounded-full bg-[#7135F5]" />
-            <h2>How Workora Works?</h2>
+            <h2>How Workszy Works?</h2>
           </div>
           <p className="text-[13px] sm:text-[14px] text-[#656783] mt-1.5">
             Get started in just 3 simple steps
