@@ -1,11 +1,13 @@
 const env = require('./config/env');
 const app = require('./app');
-const { sequelize } = require('./models');
+const { sequelize, Sequelize } = require('./models');
+const { ensureDatabaseReady } = require('./utils/dbBootstrap');
 
 const startServer = async () => {
   try {
     await sequelize.authenticate();
-    console.log('Connected to Supabase PostgreSQL via Sequelize.');
+    console.log('Connected to PostgreSQL via Sequelize.');
+    await ensureDatabaseReady(sequelize, Sequelize);
     app.listen(env.port, () => {
       console.log(`Workora Backend API running on http://localhost:${env.port}`);
     });
