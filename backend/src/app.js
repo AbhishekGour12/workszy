@@ -20,7 +20,7 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
     origin: env.frontendUrl
-      ? [env.frontendUrl, 'http://localhost:3000', 'http://localhost:3005']
+      ? [env.frontendUrl, 'http://localhost:3000', 'http://localhost:3005', 'https://workszy.in']
       : '*',
     credentials: true,
   })
