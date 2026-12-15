@@ -106,8 +106,10 @@ export default function Footer() {
             <h4 className="text-sm font-bold text-white mb-4">Contact Us</h4>
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#A78BFA]" />
-                <span>workszy.official@gmail.com</span>
+                <Mail className="w-4 h-4 text-[#A78BFA] shrink-0" />
+                <a href="mailto:workszy.official@gmail.com" className="hover:text-white transition-colors">
+                  workszy.official@gmail.com
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#A78BFA]" />

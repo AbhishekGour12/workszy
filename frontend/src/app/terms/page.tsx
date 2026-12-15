@@ -20,7 +20,7 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">2. Platform Services</h2>
         <p>
-          Workszy provides a digital marketplace connecting professionals, freelancers, and students with job openings, internships, remote roles, and freelance projects. Job listings are free to apply via external company websites. Freelance project client contact details are unlocked using prepaid Workszy Wallet Credits purchased in Indian Rupees (₹).
+          Workszy provides a digital marketplace connecting professionals, freelancers, and students with job openings, internships, remote roles, and freelance projects. Job listings are free to apply via external company websites. Verified freelance project client contact details are unlocked using prepaid Workszy Access Credits purchased in Indian Rupees (₹).
         </p>
       </section>
 
@@ -34,14 +34,14 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">4. Payments &amp; Credits</h2>
         <p>
-          All credit package purchases are billed in INR (₹) via Razorpay. Credits are non-transferable and are valid exclusively for unlocking eligible freelance project details on Workszy. Once a project is unlocked, its contact details remain accessible in your dashboard without duplicate charges.
+          All credit package purchases are billed in INR (₹) via Razorpay. Prepaid Access Credits have no cash value, cannot be withdrawn, transferred, or exchanged for currency, and are valid exclusively for unlocking eligible freelance project contact details on Workszy. Once a project is unlocked, its contact details remain accessible in your dashboard without duplicate charges.
         </p>
       </section>
 
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">5. Governing Law &amp; Contact</h2>
         <p>
-          These terms are governed by the laws of India, with jurisdiction in Indore, Madhya Pradesh. For questions, reach us at <strong>workszy.official@gmail.com</strong> or <strong>workszy.official@gmail.com</strong>.
+          These terms are governed by the laws of India, with jurisdiction in Indore, Madhya Pradesh. For questions or grievance redressal, reach us at <strong>workszy.official@gmail.com</strong>.
         </p>
       </section>
     </PolicyLayout>

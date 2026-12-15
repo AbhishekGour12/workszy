@@ -20,14 +20,14 @@ export default function ShippingPolicyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">2. Instant Digital Delivery</h2>
         <p>
-          Upon successful payment confirmation through Razorpay, purchased Workszy Credits are delivered <strong>instantly (within seconds)</strong> to your authenticated Workszy Wallet, along with a downloadable payment receipt in your dashboard.
+          Upon successful payment confirmation through Razorpay, purchased Workszy Access Credits are delivered <strong>instantly (within seconds)</strong> to your authenticated Workszy account balance, along with a downloadable payment receipt in your dashboard.
         </p>
       </section>
 
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">3. Delayed Credit Delivery</h2>
         <p>
-          In rare cases of bank/UPI network delays, Razorpay webhook confirmation automatically credits your wallet as soon as the payment is captured (typically within 5–15 minutes). If credits still do not appear, please contact <strong>workszy.official@gmail.com</strong> with your Order ID.
+          In rare cases of bank/UPI network delays, Razorpay webhook confirmation automatically updates your credit balance as soon as the payment is captured (typically within 5–15 minutes). If credits still do not appear, please contact <strong>workszy.official@gmail.com</strong> with your Order ID.
         </p>
       </section>
     </PolicyLayout>

@@ -13,14 +13,14 @@ export default function RefundPolicyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">1. Digital Credit Purchases</h2>
         <p>
-          Workszy sells prepaid digital credits (in INR ₹) that are credited instantly to your Workszy Wallet upon successful payment verification via Razorpay.
+          Workszy sells prepaid digital access credits (in INR ₹) that are added instantly to your Workszy account credit balance upon successful payment verification via Razorpay. Credits are for platform feature access only and cannot be withdrawn as cash.
         </p>
       </section>
 
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">2. Cancellation Policy</h2>
         <p>
-          Because wallet credits are digital goods delivered immediately upon payment confirmation, orders cannot be cancelled once credits have been added to your wallet.
+          Because prepaid access credits are digital service goods delivered immediately upon payment confirmation, orders cannot be cancelled once credits have been added to your account balance.
         </p>
       </section>
 
@@ -30,7 +30,7 @@ export default function RefundPolicyPage() {
           You are eligible for a 100% refund in the following scenarios:
         </p>
         <ul className="list-disc pl-5 space-y-1">
-          <li>Your bank/UPI account was debited, but credits were not added to your Workszy Wallet due to a technical failure.</li>
+          <li>Your bank/UPI account was debited, but credits were not added to your Workszy account balance due to a technical failure.</li>
           <li>Duplicate payment was charged for the same order ID.</li>
           <li>A freelance project unlocked by you contained demonstrably invalid/unreachable contact details verified by our support team within 48 hours.</li>
         </ul>
