@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Lock, ArrowRight } from 'lucide-react';
 
 export default function CreditsPromotion() {
@@ -44,10 +43,8 @@ export default function CreditsPromotion() {
       </div>
 
       {/* Glossy 3D Purple Wallet + Floating Golden Coins + Glowing Ring */}
-      <motion.div
-        animate={{ y: [0, -7, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none relative mx-auto mt-4 sm:mt-0 sm:mx-0 sm:absolute sm:right-4 sm:bottom-3 w-36 h-36 sm:w-48 sm:h-48"
+      <div
+        className="animate-workszy-float pointer-events-none relative mx-auto mt-4 sm:mt-0 sm:mx-0 sm:absolute sm:right-4 sm:bottom-3 w-36 h-36 sm:w-48 sm:h-48"
       >
         <svg viewBox="0 0 190 190" className="w-full h-full drop-shadow-[0_18px_35px_rgba(113,53,245,0.55)]">
           <defs>
@@ -86,7 +83,7 @@ export default function CreditsPromotion() {
             opacity="0.92"
           />
         </svg>
-      </motion.div>
+      </div>
     </div>
   );
 }

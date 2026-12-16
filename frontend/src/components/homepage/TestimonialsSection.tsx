@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Star, ArrowRight } from 'lucide-react';
 import type { Testimonial } from '@/types';
 import ResponsiveCarousel from './ResponsiveCarousel';
@@ -44,12 +43,8 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
 
         <ResponsiveCarousel desktopGridClass="lg:grid-cols-3" itemWidthClass="w-[80vw] sm:w-[44vw]">
           {testimonials.slice(0, 3).map((t, i) => (
-            <motion.div
+            <div
               key={`${t.id}-${i}`}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: i * 0.06 }}
               className="h-full bg-white/80 backdrop-blur-xl rounded-[22px] border border-white/95 p-5 shadow-[0_12px_34px_-12px_rgba(20,19,47,0.08)] flex flex-col justify-between"
             >
               <div className="flex items-center gap-3 mb-3">
@@ -72,7 +67,7 @@ export default function TestimonialsSection({ testimonials }: { testimonials: Te
               </div>
 
               <p className="text-xs text-[#656783] leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-            </motion.div>
+            </div>
           ))}
         </ResponsiveCarousel>
       </div>

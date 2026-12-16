@@ -9,7 +9,10 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
 async function getHomepageData() {
   try {
-    const res = await fetch(`${API_BASE}/public/homepage`, { cache: 'no-store' });
+    const res = await fetch(`${API_BASE}/public/homepage`, {
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(2500),
+    });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data;

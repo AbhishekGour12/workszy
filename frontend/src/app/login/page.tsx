@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { signInWithPopup } from 'firebase/auth';
 import {
   Sparkles,
   Briefcase,
@@ -21,7 +20,7 @@ import {
   Lock,
   ChevronDown,
 } from 'lucide-react';
-import { auth, googleProvider } from '@/lib/firebase';
+import { signInWithGooglePopup } from '@/lib/firebase';
 import { apiFetch } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import type { AuthUser } from '@/types';
@@ -85,7 +84,7 @@ function LoginContent() {
     setError('');
     setGoogleLoading(true);
     try {
-      const result = await signInWithPopup(auth, googleProvider);
+      const result = await signInWithGooglePopup();
       const idToken = await result.user.getIdToken();
 
       const res = await apiFetch<{
@@ -239,11 +238,11 @@ function LoginContent() {
             className="relative z-20 w-[330px] sm:w-[440px] h-[220px] sm:h-[285px]"
           >
             <Image
-              src="/images/workora-login-boy.png"
+              src="/images/workszy-login-boy.webp"
               alt="Workszy Freelancer at Desk"
               fill
-              unoptimized
               priority
+              sizes="(max-width: 768px) 330px, 440px"
               className="object-contain"
             />
           </motion.div>

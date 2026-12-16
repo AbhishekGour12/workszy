@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 
 function Shield3D() {
   return (
@@ -133,23 +132,19 @@ export default function WhyChooseWorkora() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {BENEFITS.map((b, idx) => {
+          {BENEFITS.map((b) => {
             const Icon = b.Icon;
             return (
-              <motion.div
+              <div
                 key={b.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="h-full bg-white/55 backdrop-blur-2xl rounded-[22px] border border-white/90 p-6 text-center shadow-[0_14px_38px_-12px_rgba(113,53,245,0.14),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:bg-white/75 hover:border-[#8A45FF]/45 transition-all duration-300"
+                className="h-full bg-white/55 backdrop-blur-xl rounded-[22px] border border-white/90 p-6 text-center shadow-[0_14px_38px_-12px_rgba(113,53,245,0.14),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:bg-white/75 hover:border-[#8A45FF]/45 transition-all duration-300"
               >
                 <div className="mb-3">
                   <Icon />
                 </div>
                 <h3 className="text-[15px] font-bold text-[#14132F]">{b.title}</h3>
                 <p className="text-[12px] text-[#656783] mt-1">{b.desc}</p>
-              </motion.div>
+              </div>
             );
           })}
         </div>

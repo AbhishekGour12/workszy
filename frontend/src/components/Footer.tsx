@@ -78,7 +78,7 @@ export default function Footer() {
 
           {/* Explore */}
           <div>
-            <h4 className="text-sm font-bold text-white mb-4">Quick Links</h4>
+            <p className="text-sm font-bold text-white mb-4">Quick Links</p>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/opportunities?type=JOB" className="hover:text-white transition-colors">Find Jobs</Link></li>
               <li><Link href="/opportunities?type=FREELANCE" className="hover:text-white transition-colors">Freelance Projects</Link></li>
@@ -90,7 +90,7 @@ export default function Footer() {
 
           {/* For Users */}
           <div>
-            <h4 className="text-sm font-bold text-white mb-4">For Users</h4>
+            <p className="text-sm font-bold text-white mb-4">For Users</p>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/dashboard" className="hover:text-white transition-colors">User Dashboard</Link></li>
               <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Credits (₹)</Link></li>
@@ -103,7 +103,7 @@ export default function Footer() {
 
           {/* Contact Us */}
           <div>
-            <h4 className="text-sm font-bold text-white mb-4">Contact Us</h4>
+            <p className="text-sm font-bold text-white mb-4">Contact Us</p>
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#A78BFA] shrink-0" />
@@ -127,7 +127,7 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h4 className="text-sm font-bold text-white mb-2">Stay Updated</h4>
+            <p className="text-sm font-bold text-white mb-2">Stay Updated</p>
             <p className="text-xs text-slate-400 mb-3 leading-relaxed">
               Receive weekly curated jobs and freelance project alerts.
             </p>

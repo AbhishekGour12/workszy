@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Sparkles, ArrowRight, Check } from 'lucide-react';
 import type { CreditPackage } from '@/types';
 import { useRazorpayCreditCheckout, RazorpayGatewayModals } from '@/components/RazorpayCheckoutModal';
@@ -60,20 +59,17 @@ export default function CreditPackagesSection({ packages }: { packages: CreditPa
       </svg>
 
       {/* Faceted 3D Purple Crystal Gems */}
-      <motion.div
-        animate={{ y: [0, -8, 0], rotate: [10, 16, 10] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-8 left-6 sm:left-16 w-14 h-14 drop-shadow-[0_0_24px_rgba(138,69,255,0.65)]"
+      <div
+        className="animate-workszy-float pointer-events-none absolute top-8 left-6 sm:left-16 w-14 h-14 rotate-12 drop-shadow-[0_0_24px_rgba(138,69,255,0.65)]"
       >
         <PurpleGem3D className="w-full h-full" />
-      </motion.div>
-      <motion.div
-        animate={{ y: [0, 8, 0], rotate: [-14, -8, -14] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-10 right-6 sm:right-16 w-12 h-12 drop-shadow-[0_0_24px_rgba(115,199,255,0.55)]"
+      </div>
+      <div
+        style={{ animationDuration: '6s' }}
+        className="animate-workszy-float pointer-events-none absolute top-10 right-6 sm:right-16 w-12 h-12 -rotate-12 drop-shadow-[0_0_24px_rgba(115,199,255,0.55)]"
       >
         <PurpleGem3D className="w-full h-full" />
-      </motion.div>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
@@ -96,12 +92,8 @@ export default function CreditPackagesSection({ packages }: { packages: CreditPa
             const perks = PACKAGE_PERKS[idx] || PACKAGE_PERKS[0];
 
             return (
-              <motion.div
+              <div
                 key={pkg.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: idx * 0.06 }}
                 className={`relative rounded-[24px] p-6 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 ${
                   isPopular
                     ? 'bg-gradient-to-b from-[#2B1B6E]/90 to-[#140E3A]/95 border-2 border-[#8A45FF] shadow-[0_20px_50px_rgba(113,53,245,0.45)]'
@@ -142,7 +134,7 @@ export default function CreditPackagesSection({ packages }: { packages: CreditPa
                   <span>{buyingId === pkg.id ? 'Opening Razorpay...' : 'Buy Now'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
-              </motion.div>
+              </div>
             );
           })}
         </div>

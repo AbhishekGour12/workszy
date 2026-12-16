@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 
 export default function HeroBackground() {
   return (
@@ -12,10 +11,8 @@ export default function HeroBackground() {
       }}
     >
       {/* 1. Large electric purple glow behind the boy */}
-      <motion.div
-        animate={{ scale: [1, 1.05, 1], opacity: [0.85, 1, 0.85] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute right-[4%] top-[6%] w-[620px] h-[520px] rounded-full blur-[95px]"
+      <div
+        className="absolute right-[4%] top-[6%] w-[620px] h-[520px] rounded-full blur-[95px] opacity-90"
         style={{ background: 'radial-gradient(circle, rgba(110, 35, 255, 0.55) 0%, transparent 70%)' }}
       />
 

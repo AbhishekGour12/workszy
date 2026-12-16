@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 function SearchGlass3D() {
@@ -89,12 +88,8 @@ export default function HowItWorks() {
             const Icon = s.Icon;
             return (
               <div key={s.step} className="relative flex items-center h-full">
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: idx * 0.08 }}
-                  className="w-full h-full relative bg-white/65 backdrop-blur-2xl rounded-[24px] border border-white/95 p-6 sm:p-7 pt-9 text-center shadow-[0_14px_38px_-12px_rgba(113,53,245,0.14),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:bg-white/80 hover:border-[#8A45FF]/50 transition-all duration-300"
+                <div
+                  className="w-full h-full relative bg-white/65 backdrop-blur-xl rounded-[24px] border border-white/95 p-6 sm:p-7 pt-9 text-center shadow-[0_14px_38px_-12px_rgba(113,53,245,0.14),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:bg-white/80 hover:border-[#8A45FF]/50 transition-all duration-300"
                 >
                   <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-gradient-to-br from-[#8A45FF] to-[#5720DC] text-white text-xs font-extrabold flex items-center justify-center shadow-md">
                     {s.step}
@@ -104,7 +99,7 @@ export default function HowItWorks() {
                   </div>
                   <h3 className="text-[16px] font-bold text-[#14132F]">{s.title}</h3>
                   <p className="text-[12px] sm:text-[13px] text-[#656783] mt-1.5 leading-relaxed">{s.desc}</p>
-                </motion.div>
+                </div>
 
                 {idx < STEPS.length - 1 && (
                   <ArrowRight className="hidden md:block w-5 h-5 text-[#7135F5] shrink-0 -mr-3 ml-1 z-20" />

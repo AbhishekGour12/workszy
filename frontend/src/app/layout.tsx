@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       'Discover verified job openings, freelance projects, internships, and remote opportunities. Unlock direct client contacts with Workszy credits.',
     images: [
       {
-        url: '/images/workora-hero-freelancer.png',
+        url: '/images/workszy-hero-freelancer.webp',
         width: 1200,
         height: 630,
         alt: 'Workszy — Jobs, Freelance Projects & Internships',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: 'Workszy — Opportunities Within Reach | Jobs, Freelance & Internships',
     description:
       'Discover verified job openings, freelance projects, internships, and remote opportunities on Workszy.',
-    images: ['/images/workora-hero-freelancer.png'],
+    images: ['/images/workszy-hero-freelancer.webp'],
   },
   robots: {
     index: true,

@@ -91,3 +91,43 @@ body {
     radial-gradient(circle at 88% 80%, rgba(221, 235, 255, 0.9) 0%, transparent 50%),
     linear-gradient(135deg, #F3EEFF 0%, #F7F8FF 50%, #EAF2FF 100%);
 }
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@keyframes workszyFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes workszySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-workszy-float {
+  animation: workszyFloat 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-workszy-spin {
+  animation: workszySpin 28s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-workszy-float,
+  .animate-workszy-spin {
+    animation: none !important;
+  }
+}

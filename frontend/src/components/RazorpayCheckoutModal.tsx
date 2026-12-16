@@ -81,10 +81,6 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
     []
   );
 
-  useEffect(() => {
-    loadRazorpayScript();
-  }, [loadRazorpayScript]);
-
   const startCheckout = async (pkg: CreditPackage) => {
     setErrorMsg('');
     if (!user) {

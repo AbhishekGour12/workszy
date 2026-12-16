@@ -199,10 +199,11 @@ export default function AboutPage() {
                 className="relative z-20 w-[260px] sm:w-[310px] h-[270px] sm:h-[320px]"
               >
                 <Image
-                  src="/images/workora-about-boy.png"
+                  src="/images/workszy-about-boy.webp"
                   alt="Workszy Founder with Laptop"
                   fill
-                  unoptimized
+                  priority
+                  sizes="(max-width: 768px) 260px, 310px"
                   className="object-contain object-bottom drop-shadow-[0_20px_40px_rgba(113,53,245,0.55)]"
                 />
               </motion.div>
@@ -257,9 +258,10 @@ export default function AboutPage() {
               >
                 <div className="relative h-[240px] sm:h-[285px] rounded-[26px] overflow-hidden border-2 border-white shadow-[0_22px_50px_-12px_rgba(113,53,245,0.28)]">
                   <Image
-                    src="/images/workora-office.jpg"
+                    src="/images/workszy-office.webp"
                     alt="Workszy Modern Office"
                     fill
+                    sizes="(max-width: 768px) 100vw, 480px"
                     className="object-cover"
                   />
                 </div>

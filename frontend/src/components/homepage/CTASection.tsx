@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { ArrowRight, Rocket } from 'lucide-react';
 
 export default function CTASection() {
@@ -19,13 +18,11 @@ export default function CTASection() {
           <div className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-[#73C7FF]/25 blur-3xl" />
 
           <div className="flex items-center gap-5 relative z-10 text-center md:text-left flex-col sm:flex-row">
-            <motion.div
-              animate={{ y: [0, -6, 0], rotate: [-6, 4, -6] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg shrink-0"
+            <div
+              className="animate-workszy-float w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg shrink-0 -rotate-6"
             >
               <Rocket className="w-8 h-8 text-white" />
-            </motion.div>
+            </div>
 
             <div>
               <h2 className="text-xl sm:text-2xl font-extrabold leading-snug">

@@ -106,7 +106,17 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
     if (typeof window === 'undefined') return;
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+      const registerSw = () => {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+      };
+      if ('requestIdleCallback' in window) {
+        (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(
+          registerSw,
+          { timeout: 2000 }
+        );
+      } else {
+        setTimeout(registerSw, 1200);
+      }
     }
 
     const standalone =

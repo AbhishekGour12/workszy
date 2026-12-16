@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
   ChevronDown,
@@ -116,34 +115,26 @@ export default function Navbar({
               <span>Find Jobs</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-80" />
             </Link>
-            <AnimatePresence>
-              {openDropdown === 'jobs' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.16 }}
-                  className="absolute left-0 top-full pt-2 w-56"
-                >
-                  <div className="rounded-2xl bg-[#100A35]/95 backdrop-blur-xl border border-white/15 p-2 shadow-2xl space-y-1">
-                    <Link
-                      href="/opportunities?type=JOB"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
-                    >
-                      <Briefcase className="w-4 h-4 text-[#A56AFF]" />
-                      <span>All Full-Time Jobs</span>
-                    </Link>
-                    <Link
-                      href="/opportunities?type=REMOTE"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
-                    >
-                      <Globe className="w-4 h-4 text-[#75C7FF]" />
-                      <span>Remote Roles</span>
-                    </Link>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {openDropdown === 'jobs' && (
+              <div className="absolute left-0 top-full pt-2 w-56">
+                <div className="rounded-2xl bg-[#100A35]/95 backdrop-blur-xl border border-white/15 p-2 shadow-2xl space-y-1">
+                  <Link
+                    href="/opportunities?type=JOB"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
+                  >
+                    <Briefcase className="w-4 h-4 text-[#A56AFF]" />
+                    <span>All Full-Time Jobs</span>
+                  </Link>
+                  <Link
+                    href="/opportunities?type=REMOTE"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
+                  >
+                    <Globe className="w-4 h-4 text-[#75C7FF]" />
+                    <span>Remote Roles</span>
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
           <div
@@ -158,34 +149,26 @@ export default function Navbar({
               <span>Freelance Projects</span>
               <ChevronDown className="w-3.5 h-3.5 opacity-80" />
             </Link>
-            <AnimatePresence>
-              {openDropdown === 'freelance' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.16 }}
-                  className="absolute left-0 top-full pt-2 w-56"
-                >
-                  <div className="rounded-2xl bg-[#100A35]/95 backdrop-blur-xl border border-white/15 p-2 shadow-2xl space-y-1">
-                    <Link
-                      href="/opportunities?type=FREELANCE"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
-                    >
-                      <Code2 className="w-4 h-4 text-[#75C7FF]" />
-                      <span>Browse Freelance Gigs</span>
-                    </Link>
-                    <Link
-                      href="/opportunities?type=PROJECT"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
-                    >
-                      <Briefcase className="w-4 h-4 text-[#A56AFF]" />
-                      <span>Fixed-Budget Projects</span>
-                    </Link>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {openDropdown === 'freelance' && (
+              <div className="absolute left-0 top-full pt-2 w-56">
+                <div className="rounded-2xl bg-[#100A35]/95 backdrop-blur-xl border border-white/15 p-2 shadow-2xl space-y-1">
+                  <Link
+                    href="/opportunities?type=FREELANCE"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
+                  >
+                    <Code2 className="w-4 h-4 text-[#75C7FF]" />
+                    <span>Browse Freelance Gigs</span>
+                  </Link>
+                  <Link
+                    href="/opportunities?type=PROJECT"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-[#702BFF]/30 hover:text-white"
+                  >
+                    <Briefcase className="w-4 h-4 text-[#A56AFF]" />
+                    <span>Fixed-Budget Projects</span>
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
           <Link href="/opportunities?type=INTERNSHIP" className={pillClass('internships')}>
@@ -266,24 +249,14 @@ export default function Navbar({
       <div className="h-[72px]" />
 
       {mounted &&
+        mobileOpen &&
         createPortal(
-          <AnimatePresence>
-            {mobileOpen && (
-              <div className="lg:hidden fixed inset-0 z-[9999] flex justify-end">
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onClick={() => setMobileOpen(false)}
-                  className="fixed inset-0 bg-black/65 backdrop-blur-sm"
-                />
-                <motion.aside
-                  initial={{ x: '100%' }}
-                  animate={{ x: 0 }}
-                  exit={{ x: '100%' }}
-                  transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-                  className="relative z-10 w-[290px] max-w-[85vw] h-full bg-gradient-to-b from-[#09081E] via-[#120B38] to-[#190F4B] border-l border-white/15 text-white flex flex-col justify-between p-5 overflow-y-auto overscroll-contain shadow-2xl"
-                >
+          <div className="lg:hidden fixed inset-0 z-[9999] flex justify-end">
+            <div
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 bg-black/65 backdrop-blur-sm"
+            />
+            <aside className="relative z-10 w-[290px] max-w-[85vw] h-full bg-gradient-to-b from-[#09081E] via-[#120B38] to-[#190F4B] border-l border-white/15 text-white flex flex-col justify-between p-5 overflow-y-auto overscroll-contain shadow-2xl">
                   <div>
                     <div className="flex items-center justify-between pb-4 border-b border-white/10">
                       <WorkoraMark />
@@ -386,10 +359,8 @@ export default function Navbar({
                       </Link>
                     )}
                   </div>
-                </motion.aside>
-              </div>
-            )}
-          </AnimatePresence>,
+            </aside>
+          </div>,
           document.body
         )}
     </>

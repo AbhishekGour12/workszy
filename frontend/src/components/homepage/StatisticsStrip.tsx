@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Users, Briefcase, Zap, Star } from 'lucide-react';
 
 interface StatItem {
@@ -18,11 +17,8 @@ export default function StatisticsStrip({ stats }: { stats: StatItem[] }) {
   ];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.2 }}
-      className="relative z-20 -mb-6 mt-6 rounded-[24px] bg-[#100A35]/75 backdrop-blur-2xl border border-[#8A45FF]/30 shadow-[0_20px_50px_rgba(8,9,29,0.45)] px-6 py-4 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-white/15"
+    <div
+      className="relative z-20 -mb-6 mt-6 rounded-[24px] bg-[#100A35]/75 backdrop-blur-xl border border-[#8A45FF]/30 shadow-[0_20px_50px_rgba(8,9,29,0.45)] px-6 py-4 grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-white/15"
     >
       {stats.map((item, idx) => {
         const { Icon, bg } = icons[idx % icons.length];
@@ -38,6 +34,6 @@ export default function StatisticsStrip({ stats }: { stats: StatItem[] }) {
           </div>
         );
       })}
-    </motion.div>
+    </div>
   );
 }

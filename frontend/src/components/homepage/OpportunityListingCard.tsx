@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Bookmark, MapPin, Clock } from 'lucide-react';
 import type { Opportunity } from '@/types';
 
@@ -45,11 +44,7 @@ export default function OpportunityListingCard({
     : 2;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.3, delay: index * 0.06 }}
+    <div
       className="h-full bg-white/80 backdrop-blur-xl rounded-[20px] border border-[#E6DCFF] p-4 shadow-[0_12px_32px_-12px_rgba(20,19,47,0.08)] hover:-translate-y-1 hover:border-[#8A45FF]/60 hover:shadow-[0_20px_42px_-12px_rgba(113,53,245,0.18)] transition-all duration-300 flex flex-col justify-between"
     >
       <div>
@@ -115,6 +110,6 @@ export default function OpportunityListingCard({
           {['FREELANCE', 'PROJECT'].includes(item.opportunityType) ? `${item.unlockCost} pts` : 'Free Apply'}
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 }

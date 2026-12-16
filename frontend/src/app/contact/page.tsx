@@ -123,11 +123,11 @@ export default function ContactPage() {
                 }}
               >
                 <Image
-                  src="/images/workora-contact-3d.jpg"
+                  src="/images/workszy-contact-3d.webp"
                   alt="Contact Workszy 3D Support Illustration"
                   fill
-                  unoptimized
                   priority
+                  sizes="(max-width: 768px) 280px, 420px"
                   className="object-contain"
                 />
               </motion.div>

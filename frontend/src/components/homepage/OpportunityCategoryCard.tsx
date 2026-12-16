@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Bookmark, ArrowRight } from 'lucide-react';
 
 export interface CategoryCardProps {
@@ -27,12 +26,7 @@ export default function OpportunityCategoryCard({
   index = 0,
 }: CategoryCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.35, delay: index * 0.07 }}
-    >
+    <div>
       <Link
         href={href}
         className={`group relative flex flex-col justify-between rounded-[24px] p-5 min-h-[195px] overflow-hidden backdrop-blur-[22px] transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.01] ${
@@ -80,6 +74,6 @@ export default function OpportunityCategoryCard({
           {illustration}
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }
