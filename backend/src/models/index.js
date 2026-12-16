@@ -36,6 +36,7 @@ const Notification = require('./Notification')(sequelize);
 const AdminActivityLog = require('./AdminActivityLog')(sequelize);
 const SupportTicket = require('./SupportTicket')(sequelize);
 const WebsiteSetting = require('./WebsiteSetting')(sequelize);
+const PushSubscription = require('./PushSubscription')(sequelize);
 
 // Associations
 Role.hasMany(User, { foreignKey: 'roleId', as: 'users' });
@@ -102,6 +103,30 @@ Admin.belongsTo(User, { foreignKey: 'userId', as: 'user' });
 User.hasMany(SupportTicket, { foreignKey: 'userId', as: 'supportTickets' });
 SupportTicket.belongsTo(User, { foreignKey: 'userId', as: 'user' });
 
+User.hasMany(PushSubscription, { foreignKey: 'userId', as: 'pushSubscriptions', onDelete: 'CASCADE' });
+PushSubscription.belongsTo(User, { foreignKey: 'userId', as: 'user' });
+
+Notification.afterCreate((notification) => {
+  setImmediate(() => {
+    try {
+      const { sendPushToUser, sendPushToAll } = require('../services/pushService');
+      const payload = {
+        title: notification.title,
+        body: notification.message,
+        url: notification.linkUrl || '/dashboard/notifications',
+        tag: `workszy-${notification.type || 'info'}-${notification.id}`,
+      };
+      if (notification.userId) {
+        sendPushToUser(notification.userId, payload);
+      } else {
+        sendPushToAll(payload);
+      }
+    } catch (err) {
+      console.error('[Notification.afterCreate] push dispatch failed:', err.message);
+    }
+  });
+});
+
 module.exports = {
   sequelize,
   Sequelize,
@@ -123,4 +148,5 @@ module.exports = {
   AdminActivityLog,
   SupportTicket,
   WebsiteSetting,
+  PushSubscription,
 };

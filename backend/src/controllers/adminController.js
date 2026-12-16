@@ -465,6 +465,17 @@ const createOpportunity = async (req, res, next) => {
     await logAdminAction(req, 'CREATE_OPPORTUNITY', 'Opportunity', opp.id, { title: opp.title }, t);
     await t.commit();
 
+    if (opp.status === 'PUBLISHED') {
+      const typeLabel = opp.opportunityType ? opp.opportunityType.toLowerCase() : 'opportunity';
+      Notification.create({
+        userId: null,
+        title: `New ${typeLabel} posted on Workszy!`,
+        message: opp.publicCompanyName ? `${opp.title} — ${opp.publicCompanyName}` : opp.title,
+        type: 'OPPORTUNITY',
+        linkUrl: `/opportunities/${opp.id}`,
+      }).catch(() => {});
+    }
+
     res.status(201).json({ success: true, message: 'Opportunity created', data: opp });
   } catch (error) {
     await t.rollback();

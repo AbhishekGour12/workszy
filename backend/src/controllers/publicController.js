@@ -4,8 +4,10 @@ const {
   Skill,
   CreditPackage,
   WebsiteSetting,
+  PushSubscription,
 } = require('../models');
 const { serializeOpportunity } = require('../utils/opportunitySerializer');
+const { getVapidPublicKey } = require('../services/pushService');
 
 const getHomepageData = async (_req, res, next) => {
   try {
@@ -88,8 +90,66 @@ const getPublicSettings = async (_req, res, next) => {
   }
 };
 
+const getPushVapidKey = async (_req, res, next) => {
+  try {
+    const publicKey = await getVapidPublicKey();
+    res.json({ success: true, data: { publicKey } });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const subscribePush = async (req, res, next) => {
+  try {
+    const { endpoint, keys } = req.body || {};
+    if (!endpoint || !keys?.p256dh || !keys?.auth) {
+      return res.status(400).json({ success: false, message: 'Invalid push subscription payload' });
+    }
+
+    const userId = req.user ? req.user.id : null;
+    const userAgent = req.headers['user-agent'] || null;
+
+    const existing = await PushSubscription.findOne({ where: { endpoint } });
+    if (existing) {
+      await existing.update({
+        userId: userId || existing.userId,
+        p256dh: keys.p256dh,
+        auth: keys.auth,
+        userAgent,
+      });
+    } else {
+      await PushSubscription.create({
+        userId,
+        endpoint,
+        p256dh: keys.p256dh,
+        auth: keys.auth,
+        userAgent,
+      });
+    }
+
+    res.json({ success: true, message: 'Push subscription saved' });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const unsubscribePush = async (req, res, next) => {
+  try {
+    const { endpoint } = req.body || {};
+    if (endpoint) {
+      await PushSubscription.destroy({ where: { endpoint } });
+    }
+    res.json({ success: true, message: 'Push subscription removed' });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getHomepageData,
   getCategoriesAndSkills,
   getPublicSettings,
+  getPushVapidKey,
+  subscribePush,
+  unsubscribePush,
 };
