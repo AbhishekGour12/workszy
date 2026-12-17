@@ -131,7 +131,7 @@ export default function CreditPackagesSection({ packages }: { packages: CreditPa
                       : 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
                   }`}
                 >
-                  <span>{buyingId === pkg.id ? 'Opening Razorpay...' : 'Buy Now'}</span>
+                  <span>{buyingId === pkg.id ? 'Redirecting to Instamojo...' : 'Buy Now'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

@@ -7,7 +7,8 @@ const { createOrderSchema, verifyPaymentSchema } = require('../validators/schema
 const router = express.Router();
 
 router.get('/packages', walletController.getPackages);
-router.post('/webhook', walletController.razorpayWebhook);
+router.post('/webhook', walletController.instamojoWebhook);
+router.post('/instamojo-webhook', walletController.instamojoWebhook);
 
 router.get('/', authenticate, walletController.getWallet);
 router.get('/transactions', authenticate, walletController.getTransactions);

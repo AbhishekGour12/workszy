@@ -93,8 +93,8 @@ export default function Footer() {
             <p className="text-sm font-bold text-white mb-4">For Users</p>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li><Link href="/dashboard" className="hover:text-white transition-colors">User Dashboard</Link></li>
-              <li><Link href="/pricing" className="hover:text-white transition-colors">Pricing &amp; Credits (₹)</Link></li>
-              <li><Link href="/dashboard/wallet" className="hover:text-white transition-colors">Buy Credits</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Membership Plans (₹)</Link></li>
+              <li><Link href="/pricing" className="hover:text-white transition-colors">Access Pass Plans</Link></li>
               <li><Link href="/dashboard/unlocked" className="hover:text-white transition-colors">Unlocked Contacts</Link></li>
               <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact &amp; Support</Link></li>

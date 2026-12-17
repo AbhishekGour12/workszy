@@ -65,15 +65,15 @@ export const DEFAULT_TESTIMONIALS = [
 export const DEFAULT_FAQS = [
   {
     question: 'How does the credit system work on Workszy?',
-    answer: 'Browsing all jobs, freelance projects, and internships is 100% free. When you find an opportunity you want to apply to directly, you spend a small number of wallet credits to unlock verified client email, phone/WhatsApp, and direct application links.',
+    answer: 'Browsing all jobs, freelance projects, and internships is 100% free. When you want to view verified client project details directly, you can use your Workszy Access Pass balance.',
   },
   {
     question: 'Will I ever be charged twice for the same opportunity?',
     answer: 'Never. Once you unlock an opportunity, it is permanently saved in your My Unlocked Opportunities dashboard and you can view its contact details anytime without another deduction.',
   },
   {
-    question: 'How can I purchase credits?',
-    answer: 'You can purchase prepaid credit packages securely using Razorpay (UPI, Cards, NetBanking, Wallets) from your User Dashboard.',
+    question: 'How can I purchase an Access Pass?',
+    answer: 'You can purchase a prepaid Workszy Access Pass plan securely using UPI, Cards, or NetBanking from our Pricing page or your User Dashboard.',
   },
   {
     question: 'Are the job and freelance listings verified?',

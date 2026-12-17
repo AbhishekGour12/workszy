@@ -61,26 +61,6 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
   const [sandboxSession, setSandboxSession] = useState<SandboxSession | null>(null);
   const [confirmedPayment, setConfirmedPayment] = useState<ConfirmedState | null>(null);
 
-  const loadRazorpayScript = useCallback(
-    () =>
-      new Promise<boolean>((resolve) => {
-        if (typeof window !== 'undefined' && window.Razorpay) return resolve(true);
-        const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
-        if (existing) {
-          existing.addEventListener('load', () => resolve(true), { once: true });
-          existing.addEventListener('error', () => resolve(false), { once: true });
-          return;
-        }
-        const script = document.createElement('script');
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-        script.async = true;
-        script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
-        document.body.appendChild(script);
-      }),
-    []
-  );
-
   const startCheckout = async (pkg: CreditPackage) => {
     setErrorMsg('');
     if (!user) {
@@ -94,9 +74,7 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
         success: boolean;
         data: {
           orderId: string;
-          amount: number;
-          currency: string;
-          keyId: string;
+          paymentUrl?: string | null;
           isDemoMode: boolean;
         };
       }>('/wallet/create-order', {
@@ -107,85 +85,58 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
         }),
       });
 
-      const { orderId, amount, currency, keyId, isDemoMode } = orderRes.data;
+      const { orderId, paymentUrl, isDemoMode } = orderRes.data;
 
-      if (isDemoMode) {
-        // Open interactive Razorpay-style Gateway Modal when Razorpay keys are not yet configured in .env
+      if (isDemoMode || !paymentUrl) {
         setSandboxSession({ orderId, pkg });
         return;
       }
 
-      const loaded = await loadRazorpayScript();
-      if (!loaded || !window.Razorpay) {
-        setErrorMsg('Failed to load Razorpay Checkout. Please check your internet connection.');
-        setBuyingId(null);
-        return;
-      }
-
-      const rzp = new window.Razorpay({
-        key: keyId,
-        amount,
-        currency,
-        name: 'Workszy',
-        description: `${pkg.name} — ${pkg.credits} Credits`,
-        order_id: orderId,
-        prefill: {
-          name: user.fullName || '',
-          email: user.email || '',
-        },
-        retry: { enabled: true, max_count: 3 },
-        modal: {
-          confirm_close: true,
-          escape: true,
-          backdropclose: false,
-          ondismiss: () => setBuyingId(null),
-        },
-        handler: async (response: {
-          razorpay_order_id: string;
-          razorpay_payment_id: string;
-          razorpay_signature: string;
-        }) => {
-          try {
-            const verifyRes = await apiFetch<{
-              message: string;
-              data: { walletBalance: number; order: PaymentOrderSummary };
-            }>('/wallet/verify-payment', {
-              method: 'POST',
-              body: JSON.stringify({
-                razorpayOrderId: response.razorpay_order_id,
-                razorpayPaymentId: response.razorpay_payment_id,
-                razorpaySignature: response.razorpay_signature,
-              }),
-            });
-            updateWalletBalance(verifyRes.data.walletBalance);
-            setConfirmedPayment({
-              packageName: pkg.name,
-              credits: pkg.credits,
-              amountInr: pkg.priceInr,
-              walletBalance: verifyRes.data.walletBalance,
-              order: verifyRes.data.order,
-            });
-            if (onSuccess) await onSuccess();
-          } catch (err) {
-            setErrorMsg(err instanceof Error ? err.message : 'Payment verification failed');
-          } finally {
-            setBuyingId(null);
-          }
-        },
-        theme: { color: '#7135F5' },
-      });
-
-      rzp.on('payment.failed', (resp) => {
-        setErrorMsg(resp.error?.description || 'Payment failed. Please try again.');
-        setBuyingId(null);
-      });
-
-      rzp.open();
+      // Redirect to Instamojo hosted checkout page
+      window.location.href = paymentUrl;
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to initiate payment');
       setBuyingId(null);
     }
   };
+
+  const verifyInstamojoPayment = useCallback(
+    async (paymentRequestId: string, paymentId: string, paymentStatus?: string | null) => {
+      setErrorMsg('');
+      if (paymentStatus && paymentStatus !== 'Credit') {
+        setErrorMsg('Payment was not completed or cancelled. If amount was debited, it will be refunded.');
+        return false;
+      }
+      try {
+        const verifyRes = await apiFetch<{
+          success: boolean;
+          message: string;
+          data: { walletBalance: number; order: PaymentOrderSummary };
+        }>('/wallet/verify-payment', {
+          method: 'POST',
+          body: JSON.stringify({
+            paymentRequestId,
+            paymentId,
+            paymentStatus: paymentStatus || 'Credit',
+          }),
+        });
+        updateWalletBalance(verifyRes.data.walletBalance);
+        setConfirmedPayment({
+          packageName: verifyRes.data.order?.package?.name || 'Access Pass',
+          credits: verifyRes.data.order?.creditsAmount || 0,
+          amountInr: verifyRes.data.order?.amountInr || 0,
+          walletBalance: verifyRes.data.walletBalance,
+          order: verifyRes.data.order,
+        });
+        if (onSuccess) await onSuccess();
+        return true;
+      } catch (err) {
+        setErrorMsg(err instanceof Error ? err.message : 'Payment verification failed');
+        return false;
+      }
+    },
+    [onSuccess, updateWalletBalance]
+  );
 
   const completeSandboxPayment = async () => {
     if (!sandboxSession) return;
@@ -198,9 +149,9 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
       }>('/wallet/verify-payment', {
         method: 'POST',
         body: JSON.stringify({
-          razorpayOrderId: orderId,
-          razorpayPaymentId: `pay_rzp_${Date.now()}`,
-          razorpaySignature: 'demo_signature',
+          paymentRequestId: orderId,
+          paymentId: `MOJO_DEMO_${Date.now()}`,
+          paymentStatus: 'Credit',
         }),
       });
       updateWalletBalance(verifyRes.data.walletBalance);
@@ -231,6 +182,7 @@ export function useRazorpayCreditCheckout(onSuccess?: () => Promise<void> | void
     errorMsg,
     setErrorMsg,
     startCheckout,
+    verifyInstamojoPayment,
     sandboxSession,
     completeSandboxPayment,
     closeSandbox,
@@ -322,7 +274,7 @@ export function RazorpayGatewayModals({
                 <div className="flex items-center gap-3">
                   <div className="text-right">
                     <div className="text-lg font-extrabold">₹{sandboxSession.pkg.priceInr}</div>
-                    <div className="text-[10px] text-[#C6C4DF]">Razorpay Checkout</div>
+                    <div className="text-[10px] text-[#C6C4DF]">Instamojo Checkout</div>
                   </div>
                   <button
                     type="button"

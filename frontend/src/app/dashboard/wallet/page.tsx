@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Coins,
   CheckCircle2,
@@ -29,9 +29,13 @@ import {
 } from '@/components/RazorpayCheckoutModal';
 
 function WalletContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const insufficient = searchParams.get('insufficient');
   const needed = searchParams.get('needed');
+  const paymentRequestId = searchParams.get('payment_request_id');
+  const paymentId = searchParams.get('payment_id');
+  const paymentStatus = searchParams.get('payment_status');
   const { updateWalletBalance } = useAuth();
 
   const [wallet, setWallet] = useState<Wallet | null>(null);
@@ -61,6 +65,7 @@ function WalletContent() {
     buyingId,
     errorMsg,
     startCheckout,
+    verifyInstamojoPayment,
     sandboxSession,
     completeSandboxPayment,
     closeSandbox,
@@ -71,6 +76,14 @@ function WalletContent() {
   useEffect(() => {
     loadWalletData();
   }, [loadWalletData]);
+
+  useEffect(() => {
+    if (paymentRequestId && paymentId) {
+      verifyInstamojoPayment(paymentRequestId, paymentId, paymentStatus).finally(() => {
+        router.replace('/dashboard/wallet');
+      });
+    }
+  }, [paymentRequestId, paymentId, paymentStatus, verifyInstamojoPayment, router]);
 
   return (
     <div className="space-y-8">

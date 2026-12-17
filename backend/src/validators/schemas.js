@@ -88,9 +88,12 @@ const createOrderSchema = z.object({
 });
 
 const verifyPaymentSchema = z.object({
-  razorpayOrderId: z.string().min(1),
-  razorpayPaymentId: z.string().min(1),
-  razorpaySignature: z.string().min(1),
+  paymentRequestId: z.string().min(1).optional(),
+  paymentId: z.string().min(1).optional(),
+  paymentStatus: z.string().optional(),
+  razorpayOrderId: z.string().min(1).optional(),
+  razorpayPaymentId: z.string().min(1).optional(),
+  razorpaySignature: z.string().min(1).optional(),
 });
 
 const supportTicketSchema = z.object({

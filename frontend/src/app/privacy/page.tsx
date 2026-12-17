@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">2. Payment Information Security</h2>
         <p>
-          All credit purchases are processed securely through Razorpay. Workszy does not store your full debit/credit card numbers, CVV, UPI PIN, or netbanking passwords on its servers. We only retain order IDs, payment IDs, and transaction receipts for billing and support auditing.
+          All credit purchases are processed securely through Instamojo. Workszy does not store your full debit/credit card numbers, CVV, UPI PIN, or netbanking passwords on its servers. We only retain order IDs, payment IDs, and transaction receipts for billing and support auditing.
         </p>
       </section>
 

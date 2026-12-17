@@ -4,7 +4,7 @@ import React from 'react';
 export const metadata: Metadata = {
   title: 'Frequently Asked Questions (FAQ)',
   description:
-    'Find answers about Workszy credits, verified job and freelance listings, Razorpay payments, and unlocking direct client contacts.',
+    'Find answers about Workszy credits, verified job and freelance listings, Instamojo payments, and unlocking direct client contacts.',
   alternates: { canonical: '/faq' },
   openGraph: {
     title: 'Workszy FAQ',

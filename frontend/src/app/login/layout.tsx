@@ -3,7 +3,7 @@ import React from 'react';
 
 export const metadata: Metadata = {
   title: 'Sign In',
-  description: 'Sign in to your Workszy account to manage saved jobs, wallet credits, and unlocked client contacts.',
+  description: 'Sign in to your Workszy account to manage saved opportunities, access pass plans, and project details.',
   alternates: { canonical: '/login' },
 };
 

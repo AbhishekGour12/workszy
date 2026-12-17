@@ -24,19 +24,19 @@ export default function CreditsPromotion() {
 
         <h3 className="text-2xl font-extrabold leading-snug text-white">
           Get Started with <br />
-          Workszy Credits
+          Workszy Access Pass
         </h3>
 
         <p className="text-xs text-[#C6C4DF] leading-relaxed">
-          Unlock client details and apply for jobs using your wallet credits.
+          Upgrade your membership pass to view verified freelance project briefs and direct client details.
         </p>
 
         <div className="pt-2">
           <Link
-            href="/dashboard/wallet"
+            href="/pricing"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#8A45FF] to-[#5720DC] text-white text-xs font-bold shadow-[0_8px_24px_rgba(113,53,245,0.55)] hover:opacity-95 transition-opacity"
           >
-            <span>Buy Credits</span>
+            <span>View Access Plans</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
