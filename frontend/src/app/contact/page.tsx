@@ -38,7 +38,7 @@ const CONTACT_CARDS = [
   },
   {
     title: 'Our Location',
-    subtitle: 'Indore, Madhya Pradesh, India',
+    subtitle: 'Operated by Abhishek Gour • Indore, MP, India',
     icon: MapPin,
     href: '#contact-form',
   },

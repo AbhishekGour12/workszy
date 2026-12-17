@@ -13,7 +13,7 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">1. Acceptance of Terms</h2>
         <p>
-          By accessing or using Workszy (&quot;the Platform&quot;), operated in India, you agree to comply with and be bound by these Terms &amp; Conditions. If you do not agree, please discontinue use of the Platform.
+          By accessing or using Workszy (&quot;the Platform&quot;), owned and operated by <strong>Abhishek Gour</strong> in India, you agree to comply with and be bound by these Terms &amp; Conditions. If you do not agree, please discontinue use of the Platform.
         </p>
       </section>
 
@@ -41,7 +41,7 @@ export default function TermsPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">5. Governing Law &amp; Contact</h2>
         <p>
-          These terms are governed by the laws of India, with jurisdiction in Indore, Madhya Pradesh. For questions or grievance redressal, reach us at <strong>workszy.official@gmail.com</strong>.
+          These terms are governed by the laws of India, with jurisdiction in Indore, Madhya Pradesh. Legal Entity / Operator: <strong>Abhishek Gour</strong>. For questions or grievance redressal, reach us at <strong>workszy.official@gmail.com</strong>.
         </p>
       </section>
     </PolicyLayout>

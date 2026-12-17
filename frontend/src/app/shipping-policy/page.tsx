@@ -13,7 +13,7 @@ export default function ShippingPolicyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">1. Nature of Services</h2>
         <p>
-          Workszy is a 100% digital career and freelance marketplace platform. No physical goods or courier shipments are sold or dispatched.
+          Workszy (operated by <strong>Abhishek Gour</strong>) is a 100% digital career and freelance marketplace platform. No physical goods or courier shipments are sold or dispatched.
         </p>
       </section>
 

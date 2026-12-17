@@ -155,7 +155,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 Workszy. All rights reserved.</p>
+          <p>© 2026 Workszy (Operated by Abhishek Gour). All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link href="/terms" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
             <span>•</span>

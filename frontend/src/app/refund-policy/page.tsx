@@ -13,7 +13,7 @@ export default function RefundPolicyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-extrabold text-[#14132F]">1. Digital Credit Purchases</h2>
         <p>
-          Workszy sells prepaid digital access credits (in INR ₹) that are added instantly to your Workszy account credit balance upon successful payment verification via Razorpay. Credits are for platform feature access only and cannot be withdrawn as cash.
+          Workszy (operated by <strong>Abhishek Gour</strong>) sells prepaid digital access credits (in INR ₹) that are added instantly to your Workszy account credit balance upon successful payment verification via our payment gateway. Credits are for platform feature access only and cannot be withdrawn as cash.
         </p>
       </section>
 
